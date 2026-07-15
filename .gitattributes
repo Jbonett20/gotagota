@@ -1,0 +1,31 @@
+# ============================================================
+# LA GÓTICA - Configuración de línea de Git
+# ============================================================
+
+# Normalizar a LF en el repo, CRLF en Windows
+* text=auto
+
+# Archivos PHP
+*.php text
+
+# Archivos JavaScript
+*.js text
+
+# Archivos CSS
+*.css text
+
+# Archivos HTML
+*.html text
+
+# Archivos de configuración
+*.json text
+*.yaml text
+*.yml text
+*.md text
+
+# Archivos sin conversión
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
