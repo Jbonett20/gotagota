@@ -1,0 +1,48 @@
+# ============================================================
+# LA GÓTICA - .gitignore
+# ============================================================
+
+# --- Seguridad: credenciales y config ---
+.env
+.env.example
+config/database.php
+
+# --- OpenSpec: archivos de planificación (no van al repo) ---
+openspec/changes/*/proposal.md
+openspec/changes/*/design.md
+openspec/changes/*/specs/
+openspec/changes/*/tasks.md
+
+# --- GitHub Skills/Workflows (no son parte del código) ---
+.github/
+
+# --- Logs ---
+*.log
+logs/
+
+# --- IDE / Editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- PHP ---
+vendor/
+*.cache
+
+# --- Node / Frontend ---
+node_modules/
+package-lock.json
+yarn.lock
+
+# --- Archivos temporales ---
+*.tmp
+*.bak
+*.orig
+temp/

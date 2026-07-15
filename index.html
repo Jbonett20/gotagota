@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2E7D32">
+    <meta name="description" content="La Gótica - Sistema de Gestión de Préstamos">
+    
+    <title>La Gótica</title>
+    
+    <!-- Manifest PWA -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading screen -->
+        <div id="loading-screen">
+            <div class="loading-content">
+                <div class="loading-logo">💰</div>
+                <h1 class="loading-title">La Gótica</h1>
+                <p class="loading-subtitle">Sistema de Gestión de Préstamos</p>
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+        
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen hidden">
+            <div class="login-container">
+                <div class="login-header">
+                    <div class="login-logo">💰</div>
+                    <h1>La Gótica</h1>
+                    <p>Inicia sesión para continuar</p>
+                </div>
+                <form id="login-form" class="login-form" autocomplete="off">
+                    <div class="form-group">
+                        <label for="login-email">Correo electrónico</label>
+                        <input type="email" id="login-email" class="form-input" 
+                               placeholder="correo@ejemplo.com" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" class="form-input" 
+                               placeholder="••••••••" required autocomplete="current-password">
+                    </div>
+                    <div id="login-error" class="form-error hidden"></div>
+                    <button type="submit" id="login-btn" class="btn btn-primary btn-block">
+                        Iniciar Sesión
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Main App -->
+        <div id="main-app" class="screen hidden">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-logo">💰</div>
+                    <h2>La Gótica</h2>
+                </div>
+                <ul class="sidebar-menu" id="sidebar-menu">
+                    <!-- Menú dinámico según rol -->
+                </ul>
+                <div class="sidebar-footer">
+                    <div class="user-info" id="user-info">
+                        <span class="user-name"></span>
+                        <span class="user-role"></span>
+                    </div>
+                    <button id="logout-btn" class="btn btn-logout">Cerrar Sesión</button>
+                </div>
+            </nav>
+            
+            <!-- Overlay para móvil -->
+            <div id="sidebar-overlay" class="sidebar-overlay"></div>
+            
+            <!-- Main Content -->
+            <main id="main-content" class="main-content">
+                <header class="topbar">
+                    <button id="menu-toggle" class="menu-toggle">☰</button>
+                    <div class="connection-status" id="connection-status">
+                        <span class="status-dot online"></span>
+                        <span class="status-text">En línea</span>
+                    </div>
+                </header>
+                <div id="page-content" class="page-content">
+                    <!-- Aquí se renderizan las páginas -->
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/db.js"></script>
+    <script src="assets/js/sync.js"></script>
+    <script src="assets/js/components/auth.js"></script>
+    <script src="assets/js/components/dashboard.js"></script>
+    <script src="assets/js/components/collectors.js"></script>
+    <script src="assets/js/components/clients.js"></script>
+    <script src="assets/js/components/loan-cards.js"></script>
+    <script src="assets/js/components/payments.js"></script>
+    <script src="assets/js/components/reports.js"></script>
+    <script src="assets/js/components/cuotas-virtual.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# ============================================================
+# LA GÓTICA - .htaccess mínimo para desarrollo local
+# ============================================================
+
+RewriteEngine On
+
+# API: redirigir a api/index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+
+# SPA: redirigir todo lo demás a index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [QSA,L]
+
+# Seguridad básica
+<FilesMatch "\.(sql|md|env|env\.example|log)$">
+    Require all denied
+</FilesMatch>
+
+<Files ".env">
+    Require all denied
+</Files>
+
+Options -Indexes

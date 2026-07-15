@@ -1,0 +1,171 @@
+/* ============================================================
+   LA GÓTICA - Responsive Styles
+   Mobile First - Tablets - Desktop
+   ============================================================ */
+
+/* === Mobile: < 768px === */
+@media (max-width: 767px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+    
+    .sidebar-overlay.active {
+        display: block;
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    .page-content {
+        padding: var(--spacing-md);
+    }
+    
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .page-header h1 {
+        font-size: var(--font-size-xl);
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-sm);
+    }
+    
+    .metric-card {
+        padding: var(--spacing-md);
+    }
+    
+    .metric-card .metric-value {
+        font-size: var(--font-size-xl);
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .table-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .table-search {
+        flex-direction: column;
+    }
+    
+    .table-search input {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    /* Tabla responsive con scroll horizontal */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    table {
+        min-width: 600px;
+    }
+    
+    .modal {
+        margin: var(--spacing-sm);
+        max-height: 85vh;
+    }
+    
+    .login-container {
+        padding: var(--spacing-lg);
+    }
+    
+    .detail-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .toast-container {
+        left: 10px;
+        right: 10px;
+        top: 10px;
+    }
+    
+    .toast {
+        max-width: 100%;
+    }
+}
+
+/* === Tablets: 768px - 1024px === */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+    }
+    
+    .main-content {
+        margin-left: 220px;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .chart-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .page-content {
+        padding: var(--spacing-md);
+    }
+}
+
+/* === Desktop: > 1024px === */
+@media (min-width: 1025px) {
+    .menu-toggle {
+        display: none !important;
+    }
+    
+    .sidebar-overlay {
+        display: none !important;
+    }
+}
+
+/* === Print Styles === */
+@media print {
+    .sidebar,
+    .topbar,
+    .menu-toggle,
+    .btn,
+    .table-actions,
+    .modal-overlay,
+    .toast-container {
+        display: none !important;
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+    }
+    
+    .page-content {
+        padding: 0;
+    }
+    
+    .table-container,
+    .chart-container,
+    .detail-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+}
